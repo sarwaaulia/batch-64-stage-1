@@ -1,0 +1,65 @@
+
+.cv {
+    margin-top: 10px;
+}
+
+.card {
+    margin: 50px auto;
+
+}
+
+.par {
+    font-size: 1.1em;
+}
+
+.txt {
+    font-size: 1.4em;
+    font-weight: 800;
+}
+
+.more {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-ctc {
+    border-radius: 20px;
+}
+
+.img-card{
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+}
+
+.ul-social {
+    display: flex;
+    gap: 15px;
+}
+
+.li-social {
+    list-style: none;
+    border: 1px solid black;
+    border-radius: 15px;
+    background-color: black;
+    color: white;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 3px;
+}
+
+.li-social:hover {
+    list-style: none;
+    border: 1px solid black;
+    border-radius: 15px;
+    background-color: white;
+    color: black;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 3px;
+}
+
+form {
+    margin: 25px auto;
+    max-width: 500px;
+}

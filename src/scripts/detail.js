@@ -12,7 +12,7 @@ const projectMe = function () {
 
 // param id dari url
 const paramsUrl = new URLSearchParams(window.location.search)
-const id = paramsUrl.get("id")
+const id = Number(paramsUrl.get("id"))
 console.log(id)
 
 // get project dari local storage
@@ -20,11 +20,12 @@ let projectsAll = JSON.parse(localStorage.getItem("projects")) || []
 
 const project = projectsAll.find(p => p.id == id)
 
+
 if (project) {
     const display = document.getElementById("container-detail")
     display.innerHTML = `
     <div class="card" style="width: 18rem;">
-     <img src="${project.inputFile}" class="card-img-top" alt="...">
+     <img src="${project.inputFile}" class="card-img-top" alt="this is project ${project.id}">
        <div class="card-body">
        <h5 class="card-title">${project.title}</h5>
        <small>Durasi: ${project.startDate} - ${project.endDate}</small> <br>
@@ -34,5 +35,6 @@ if (project) {
        </div>
     </div>`
 } else {
-    document.getElementById("detailProject").innerHTML = '<p>project not found</p>'
+    document.getElementById("container-detail").textContent = `PROJECT NOT FOUND`
 }
+

@@ -1,0 +1,235 @@
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Projects</title>
+    <link rel="stylesheet" href="../assets/styles/style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+
+  <body>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid ms-5">
+        <a class="navbar-brand" href="https://dumbways.id">
+          <img
+            src="https://dumbways.id/assets/images/brandv2.png"
+            alt="dumbways"
+            width="50"
+            height="24"
+          /></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" aria-current="page" href="/home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="/projects">My Project</a>
+            </li>
+            <button
+              class="btn btn-sm btn-dark btn-outline-dark position-absolute end-0 m-1 me-5"
+              type="button"
+            >
+              <a href="/contact" class="text-decoration-none link-light">Contact
+                Me</a>
+            </button>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <form
+      action="/projects"
+      id="form"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label for="projectName" class="form-label fw-bold">Project Name</label>
+        <input
+          type="form-text"
+          class="form-control"
+          id="name"
+          aria-describedby="emailHelp"
+          placeholder="project name"
+          name="name"
+        />
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <div class="date">
+            <label for="start" class="form-label fw-bold">Start Date</label>
+            <input
+              type="date"
+              class="form-control"
+              placeholder="start date"
+              aria-label="start date"
+              id="sdate"
+              name="startDate"
+            />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="end" class="form-label fw-bold">End Date</label>
+          <input
+            type="date"
+            class="form-control"
+            placeholder="end date"
+            aria-label="end date"
+            id="edate"
+            name="endDate"
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label
+          for="exampleFormControlTextarea1"
+          class="form-label fw-bold"
+        >Description</label>
+        <textarea
+          class="form-control input-font-size-sm"
+          id="description"
+          rows="3"
+          placeholder="description"
+          name="description"
+        >
+        </textarea>
+      </div>
+
+      <label for="projectName" class="form-label fw-bold">Technologies</label>
+      <div class="check-container d-flex gap-4">
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            value="NODEJS"
+            id="tech-node"
+            name="techStack"
+          />
+          <label class="form-check-label" for="flexCheckDefault">
+            Node JS
+          </label>
+        </div>
+
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            value="TYPESCRIPT"
+            id="tech-type"
+            name="techStack"
+          />
+          <label class="form-check-label" for="flexCheckDefault">
+            Typescript
+          </label>
+        </div>
+
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            value="NEXTJS"
+            id="tech-next"
+            name="techStack"
+          />
+          <label class="form-check-label" for="flexCheckDefault">
+            Next Js
+          </label>
+        </div>
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            value="REACTJS"
+            id="tech-react"
+            name="techStack"
+          />
+          <label class="form-check-label" for="flexCheckDefault">
+            React Js
+          </label>
+        </div>
+      </div>
+
+      <label for="projectName" class="form-label fw-bold">Upload image</label>
+      <div>
+        <input type="file" id="inputFile" name="images" />
+      </div>
+      <button
+        type="submit"
+        class="btn btn-md btn-dark btn-outline-light btn-ctc mt-4"
+        id="btnSubmit"
+      >Submit</button>
+    </form>
+
+    <div class="container-project">
+      <h3 class="text-center m-2 mb-4 fw-bolder">MY PROJECTS</h3>
+      {{#each queryResult.rows}}
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card m-5 p-2">
+              <div class="card-body">
+                <img
+                  src="/images/{{this.images}}"
+                  class="card-img-top rounded mx-auto d-block"
+                  style="width: 100%"
+                  alt="photo of id {{this.id}}"
+                />
+                <h5 class="card-title"> {{this.name}} </h5>
+                <small>Duration: {{this.start_date}} - {{this.end_date}}</small>
+                <br />
+                <small>Tech Stack: {{this.tech_stack}}</small>
+                <p class="card-text">{{this.description}}</p>
+                <a
+                  href="/projects/{{this.id}}"
+                  class="btn btn-dark btn-outline-light btn-sm fs-6"
+                >Detail Project</a>
+                <button onclick="editProject({{this.id}})"
+                  class="btn btn-sm btn-dark btn-outline-light"
+                  type="button"
+                  data-bs-toggle="modal"
+                  data-bs-target="#staticBackdrop"
+                >Edit</a>
+                </button>
+                <button onclick="deleteProject({{this.id}})"
+                  class="btn btn-sm btn-dark btn-outline-light"
+                  type="button"
+                  data-bs-toggle="modal"
+                  data-bs-target="#staticBackdrop"
+                >Delete</a>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+
+  </body>
+
+</html>

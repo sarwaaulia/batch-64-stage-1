@@ -2,6 +2,8 @@ import express from "express";
 import { Pool } from "pg";
 import multer from "multer";
 import path from "path";
+import bcrypt from "bcrypt";
+import session from "express-session";
 
 const app = express()
 const port = 3000
@@ -42,15 +44,30 @@ const diskStorage = multer.diskStorage({
 });
 const upload = multer({ storage: diskStorage });
 
+// set up session
+app.use(session({
+    secret: 'secrat secret',
+    resave: false,
+    saveUninitialized: true,
+}))
+
 // routes
 app.get("/home", home);
 
 app.get("/projects", project);
 app.post("/projects", upload.single("images"), handleProjects)
 
+app.get("/signUp", signUp)
+app.post("/signUp", handleSignUp)
+
 app.get("/projects/:id", detailProject)
 
 app.get("/contact", contact)
+
+app.get("/login", login)
+app.post("/login", handleLogin)
+
+app.get("/logout", logout)
 
 
 app.listen(port, () => {
@@ -59,7 +76,12 @@ app.listen(port, () => {
 
 
 function home(req, res) {
-    res.render("home")
+
+    let clientInfo
+    if (req.session.client) {
+        clientInfo = req.session.client.name
+    }
+    res.render("home", { clientInfo })
 }
 
 function contact(req, res) {
@@ -116,4 +138,71 @@ async function detailProject(req, res) {
         console.error(error)
         res.status(500).send(`internal server eror`)
     }
+}
+
+function signUp(req, res) {
+    res.render("signUp")
+}
+
+async function handleSignUp(req, res) {
+    try {
+        const { name, email, password } = req.body
+
+        const signedUp = await pool.query(`SELECT * FROM public.users WHERE email='${email}'`)
+
+        if (signedUp.rows.length > 0) {
+            console.log(`email has been registered`)
+            return res.redirect("/signUp")
+        }
+
+        const hashedPass = await bcrypt.hash(password, 10)
+
+        const query = `INSERT INTO public.users(name, email, password) VALUES ($1, $2, $3) RETURNING*`
+        const values = [name, email, hashedPass]
+
+        const result = await pool.query(query, values)
+
+        res.redirect("/login")
+    } catch (error) {
+        console.error(error)
+        res.status(500).send(`internal server error`)
+    }
+}
+
+function login(req, res) {
+    res.render("login")
+};
+
+async function handleLogin(req, res) {
+    try {
+        const { email, password } = req.body
+
+        const result = await pool.query(`SELECT * FROM public.users WHERE email='${email}'`)
+
+        if (result.rows.length === 0) {
+            return res.redirect("/login")
+        }
+
+        const user = result.rows[0]
+
+        const suit = await bcrypt.compare(password, user.password)
+
+        if (!suit) {
+            return res.redirect("/login")
+        }
+
+        req.session.client = {
+            name: user.name,
+        }
+
+        res.redirect("/home")
+    } catch (error) {
+        console.error(error)
+        res.status(500).send(`cannot connect`)
+    }
+}
+
+function logout(req, res) {
+    req.session.destroy()
+    res.redirect("/login")
 }

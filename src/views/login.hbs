@@ -1,0 +1,108 @@
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>login</title>
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+			crossorigin="anonymous"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+			integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		/>
+		<link rel="stylesheet" href="../assets/styles/style.css" />
+
+	</head>
+	<body>
+
+		<nav class="navbar navbar-expand-lg bg-body-tertiary">
+			<div class="container-fluid ms-5">
+				<a class="navbar-brand" href="https://dumbways.id">
+					<img
+						src="https://dumbways.id/assets/images/brandv2.png"
+						alt="dumbways"
+						width="50"
+						height="24"
+					/>
+				</a>
+				<button
+					class="navbar-toggler"
+					type="button"
+					data-bs-toggle="collapse"
+					data-bs-target="#navbarSupportedContent"
+					aria-controls="navbarSupportedContent"
+					aria-expanded="false"
+					aria-label="Toggle navigation"
+				>
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbarSupportedContent">
+					<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+						<li class="nav-item">
+							<a
+								href="/home"
+								class="nav-link active"
+								aria-current="page"
+							>Home</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="/projects">My Project</a>
+						</li>
+						<button
+							class="btn btn-sm btn-dark btn-outline-dark position-absolute end-0 m-1 me-5"
+							type="button"
+						><a href="/contact" class="text-decoration-none link-light">Contact
+								Me</a>
+						</button>
+					</ul>
+				</div>
+			</div>
+		</nav>
+
+			<div class="container vh-100 d-flex justify-content-center align-items-center">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white text-center">
+                <h3 class="mb-0">Login</h3>
+            </div>
+            <div class="card-body">
+                <form action="/login" id="form" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input 
+                            type="email" 
+                            class="form-control" 
+                            placeholder="example@gmail.com"
+                            name="email"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input 
+                            type="password" 
+                            class="form-control" 
+                            placeholder="enter the password"
+                            name="password"
+                        >
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-dark">
+                            Login
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center text-muted">
+                Don't have an account? <a href="/signUp">Sign Up</a>
+            </div>
+
+	</body>
+</html>

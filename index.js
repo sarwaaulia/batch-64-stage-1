@@ -62,6 +62,10 @@ app.post("/signUp", handleSignUp)
 
 app.get("/projects/:id", detailProject)
 
+app.delete("/projects/:id", deleteProject)
+
+app.put("/projects/:id", editProject)
+
 app.get("/contact", contact)
 
 app.get("/login", login)
@@ -121,7 +125,7 @@ async function handleProjects(req, res) {
         res.redirect("/projects")
     } catch (error) {
         console.error(error)
-        res.status(500).send(`server down`)
+        res.status(500).send(`server error`)
     }
 }
 
@@ -139,6 +143,57 @@ async function detailProject(req, res) {
         res.status(500).send(`internal server eror`)
     }
 }
+
+async function deleteProject(req, res) {
+    try {
+        const { id } = req.params
+
+        const query = await pool.query(`DELETE FROM public.projectss WHERE id= $1 RETURNING *`, [id])
+
+        if (query.rowCount === 0) {
+            return res.status(404).send(`project not found`)
+        }
+
+        res.status(200).send({ message: `project deleted`, data: query.rows[0] })
+    } catch (error) {
+        console.error(error)
+        res.status(500).send(`server error`)
+    }
+}
+
+async function editProject(req, res) {
+    try {
+        const { id } = req.params
+
+        let { name, startDate, endDate, duration, description, techStack } = req.body
+        console.log(req.body)
+
+        const images = req.file ? req.file.filename : null
+        if (!images) {
+            return res.status(400).send(`the image is not found`)
+        };
+
+        const start = new Date(startDate)
+        const end = new Date(endDate)
+        if (isNaN(start) || isNaN(end) || end < start) {
+            return res.status(400).send(`date is not valid`)
+        };
+
+        const totalDuration = Math.ceil((end - start) / (1000 * 3600 * 24))
+        duration = totalDuration
+
+        const query = await pool.query(`UPDATE public.projectss SET name=$1, start_date=$2, end_date=$3, description=$4, tech_stack=$5, images=$6, duration=$7 {WHERE: {id} }=RETURNING *`[name, start, end, description, techStack, images, duration, id])
+
+        if (query.rows.length === 0) {
+            return res.status(404).send(`project not found`)
+        }
+
+        res.status(200).send({ message: `success` })
+    } catch (error) {
+
+    }
+}
+
 
 function signUp(req, res) {
     res.render("signUp")
